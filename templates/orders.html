@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Órdenes de Servicio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        input[readonly], select[disabled] {
+            border: none;
+            background: transparent;
+            appearance: none;
+        }
+        .btn-edit { background:#3498db; color:white; }
+        .btn-save { background:#2ecc71; color:white; }
+        .btn-cancel { background:#95a5a6; color:white; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>📄 Órdenes de Servicio</h1>
+
+    <!-- AGREGAR ORDEN -->
+    <div class="card">
+        <h3>Nueva orden</h3>
+        <form action="{{ url_for('add_order') }}" method="POST" class="form-add">
+            <input type="text" name="description" placeholder="Descripción de la orden" required>
+
+            <select name="status" required>
+                <option value="">Estado</option>
+                <option value="Pendiente">Pendiente</option>
+                <option value="En proceso">En proceso</option>
+                <option value="Finalizada">Finalizada</option>
+            </select>
+
+            <button type="submit">➕ Crear</button>
+        </form>
+    </div>
+
+    <!-- LISTA -->
+    <div class="card">
+        <h3>Órdenes registradas</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Descripción</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            {% for order in orders %}
+            <tr>
+                <form action="{{ url_for('edit_order', id=order.id) }}" method="POST">
+
+                    <td>
+                        <input name="description"
+                               value="{{ order.description }}"
+                               readonly required>
+                    </td>
+
+                    <td>
+                        <select name="status" disabled>
+                            <option {{ 'selected' if order.status == 'Pendiente' }}>Pendiente</option>
+                            <option {{ 'selected' if order.status == 'En proceso' }}>En proceso</option>
+                            <option {{ 'selected' if order.status == 'Finalizada' }}>Finalizada</option>
+                        </select>
+                    </td>
+
+                    <td>
+                        <button type="button" class="btn-edit" onclick="enableEdit(this)">✏ Editar</button>
+                        <button type="submit" class="btn-save" style="display:none;">💾 Guardar</button>
+                        <button type="button" class="btn-cancel" style="display:none;" onclick="cancelEdit()">❌</button>
+
+                        <a href="{{ url_for('delete_order', id=order.id) }}"
+                           onclick="return confirm('¿Eliminar orden?')">🗑</a>
+                    </td>
+
+                </form>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <a class="back-link" href="{{ url_for('dashboard') }}">⬅ Volver</a>
+
+</div>
+
+<script>
+function enableEdit(btn) {
+    const row = btn.closest("tr");
+    row.querySelectorAll("input").forEach(i => i.removeAttribute("readonly"));
+    row.querySelectorAll("select").forEach(s => s.removeAttribute("disabled"));
+
+    btn.style.display = "none";
+    row.querySelector(".btn-save").style.display = "inline-block";
+    row.querySelector(".btn-cancel").style.display = "inline-block";
+}
+
+function cancelEdit() {
+    location.reload();
+}
+</script>
+
+</body>
+</html>

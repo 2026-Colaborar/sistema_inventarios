@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reportes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h2>📊 Reportes del Sistema</h2>
+
+    <!-- MÉTRICAS -->
+    <div class="metrics">
+        <div class="metric-card">
+            <h3>📦 Productos</h3>
+            <p>{{ total_products }}</p>
+        </div>
+
+        <div class="metric-card">
+            <h3>📄 Órdenes</h3>
+            <p>{{ total_orders }}</p>
+        </div>
+
+        <div class="metric-card">
+            <h3>🚚 Proveedores</h3>
+            <p>{{ total_suppliers }}</p>
+        </div>
+
+        <div class="metric-card danger">
+            <h3>⚠ Bajo Stock</h3>
+            <p>{{ low_stock }}</p>
+        </div>
+    </div>
+
+    <!-- GRÁFICA -->
+    <div class="chart-box">
+        <canvas id="reportChart"></canvas>
+    </div>
+
+    <a class="back" href="{{ url_for('dashboard') }}">⬅ Volver al menú</a>
+</div>
+
+<script>
+const ctx = document.getElementById('reportChart');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Productos', 'Órdenes', 'Proveedores', 'Bajo Stock'],
+        datasets: [{
+            label: 'Métricas del Sistema',
+            
+data: [
+    {{ total_products | tojson }},
+    {{ total_orders | tojson }},
+    {{ total_suppliers | tojson }},
+    {{ low_stock | tojson }}
+],
+
+            backgroundColor: [
+                '#007bff',
+                '#28a745',
+                '#6f42c1',
+                '#dc3545'
+            ]
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { display: false }
+        }
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Gestión</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+    
+    <h1>📊 Sistema de Gestión</h1>
+     <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" class="logo">
+    
+    <p class="subtitle">Bienvenido al panel principal</p>
+
+    <div class="menu-grid">
+
+        <a href="{{ url_for('inventory') }}" class="menu-card">
+            <span>📦</span>
+            <h3>Inventarios</h3>
+            <p>Gestiona productos y stock</p>
+        </a>
+
+        <a href="{{ url_for('orders') }}" class="menu-card">
+            <span>📄</span>
+            <h3>Órdenes de Servicio</h3>
+            <p>Control de trabajos y producción</p>
+        </a>
+
+        <a href="{{ url_for('suppliers') }}" class="menu-card">
+            <span>🚚</span>
+            <h3>Proveedores</h3>
+            <p>Administra proveedores</p>
+        </a>
+
+        <a href="{{ url_for('reports') }}" class="menu-card">
+            <span>📊</span>
+            <h3>Reportes</h3>
+            <p>Estadísticas y métricas</p>
+        </a>
+         
+    </div>
+
+    <a class="logout" href="{{ url_for('logout') }}">Cerrar sesión</a>
+
+</div>
+
+</body>
+</html>

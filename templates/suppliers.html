@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Proveedores</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        input[readonly] {
+            border: none;
+            background: transparent;
+        }
+        .btn-edit { background:#3498db; color:white; }
+        .btn-save { background:#2ecc71; color:white; }
+        .btn-cancel { background:#95a5a6; color:white; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🚚 Gestión de Proveedores</h2>
+
+    <!-- AGREGAR -->
+    <div class="card">
+        <h3>Nuevo proveedor</h3>
+        <form class="form-add" action="{{ url_for('add_supplier') }}" method="POST">
+            <input type="text" name="name" placeholder="Nombre del proveedor" required>
+            <input type="text" name="contact" placeholder="Contacto (email / teléfono)" required>
+            <button type="submit">➕ Agregar</button>
+        </form>
+    </div>
+
+    <!-- TABLA -->
+    <div class="card">
+        <h3>Listado de proveedores</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Proveedor</th>
+                    <th>Contacto</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            {% for supplier in suppliers %}
+            <tr>
+                <form action="{{ url_for('edit_supplier', id=supplier.id) }}" method="POST">
+
+                    <td>
+                        <input name="name" value="{{ supplier.name }}" readonly required>
+                    </td>
+
+                    <td>
+                        <input name="contact" value="{{ supplier.contact }}" readonly required>
+                    </td>
+
+                    <td>
+                        <button type="button" class="btn-edit" onclick="enableEdit(this)">✏ Editar</button>
+                        <button type="submit" class="btn-save" style="display:none;">💾 Guardar</button>
+                        <button type="button" class="btn-cancel" style="display:none;" onclick="cancelEdit()">❌</button>
+
+                        <a class="btn-delete"
+                           href="{{ url_for('delete_supplier', id=supplier.id) }}"
+                           onclick="return confirm('¿Eliminar proveedor?')">
+                           🗑
+                        </a>
+                    </td>
+
+                </form>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <a class="back" href="{{ url_for('dashboard') }}">⬅ Volver al menú</a>
+</div>
+
+<script>
+function enableEdit(btn) {
+    const row = btn.closest("tr");
+    row.querySelectorAll("input").forEach(i => i.removeAttribute("readonly"));
+
+    btn.style.display = "none";
+    row.querySelector(".btn-save").style.display = "inline-block";
+    row.querySelector(".btn-cancel").style.display = "inline-block";
+}
+
+function cancelEdit() {
+    location.reload();
+}
+</script>
+
+</body>
+</html>
